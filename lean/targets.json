@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-022508-6A93-KaupBoussinesqComplexFiberBifurcations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such $c$ and every real level $(E,J)$, classify the fiber $F_{E,J}$ up to homeomorphism and determine where the restricted momentum map is locally a topological product over a neighborhood of the level. Describe how nearby regular fibers degenerate at each critical point in $U$.\n\nFor the fiber classification, let $b$ and $d$ count the distinct simple and multiple zeros of $P_{E,J}$ in the open upper half-plane, respectively. Write $a_j=(j+1)i$ for integers $j\\ge 0$, and use the explicit comparison spaces\n$$\nY_{k,l}=\\left\\{(\\lambda,q)\\in\\mathbb C^2:\\operatorname{Im}\\lambda>0,\\quad\nq^2=\\prod_{j=0}^{k-1}(\\lambda-a_j)\\prod_{j=k}^{k+l-1}(\\lambda-a_j)^2\\right\\},\n\\qquad k,l\\ge 0,\\quad k+2l\\le 3.\n$$\nDetermine whether $b+2d\\le 3$ and $F_{E,J}$ is homeomorphic to $Y_{k,l}$ precisely for $(k,l)=(b,d)$ among the indicated models.\n\nDetermine whether the restricted map is locally a topological product over $(E,J)$ exactly when every complex root of $P_{E,J}$ is simple, including the real roots. Local product means that over some open neighborhood $V$ of $(E,J)$ there is a homeomorphism from $U\\cap\\Phi^{-1}(V)$ to $V\\times F_{E,J}$ whose first coordinate is $\\Phi$. At every critical point in $U$, determine whether there are local homeomorphisms in phase space and in the space of levels under which the map takes the form $(u,v)\\mapsto uv$ over $\\mathbb C$, with both centers sent to zero.",
+          "title": "Fiber bifurcations in the complex region of the Kaup–Boussinesq reduction",
+          "value": "The fiber types and local product criterion describe how the common levels of the two commuting Hamiltonians change in the region of conjugate eigenvalues. The local multiplication model specifies the degeneration at an interior singular point."
+        },
+        "zh": {
+          "statement": "对每个满足假设的 $c$ 和每个实能级 $(E,J)$，按同胚分类纤维 $F_{E,J}$，确定限制后的动量映射在哪些能级的邻域内具有拓扑乘积结构，并描述 $U$ 内每个临界点处附近正则纤维的退化。\n\n记 $b$ 和 $d$ 分别为 $P_{E,J}$ 在开上半平面内不同单根与不同重根的个数。对整数 $j\\ge 0$ 记 $a_j=(j+1)i$，采用下列显式模型比较纤维。\n$$\nY_{k,l}=\\left\\{(\\lambda,q)\\in\\mathbb C^2:\\operatorname{Im}\\lambda>0,\\quad\nq^2=\\prod_{j=0}^{k-1}(\\lambda-a_j)\\prod_{j=k}^{k+l-1}(\\lambda-a_j)^2\\right\\},\n\\qquad k,l\\ge 0,\\quad k+2l\\le 3.\n$$\n判定是否总有 $b+2d\\le 3$，且在上述模型中，$F_{E,J}$ 与 $Y_{k,l}$ 同胚的充要条件为 $(k,l)=(b,d)$。\n\n判定限制后的动量映射在 $(E,J)$ 附近成为拓扑乘积的充要条件，是否为 $P_{E,J}$ 在复数域中的所有根（包括实根）均为单根。拓扑乘积指存在 $(E,J)$ 的开邻域 $V$ 和从 $U\\cap\\Phi^{-1}(V)$ 到 $V\\times F_{E,J}$ 的同胚，其第一坐标为 $\\Phi$。对 $U$ 内每个临界点，判定是否存在将相点与临界值分别送到零点的局部同胚，使动量映射在坐标中成为复乘法 $(u,v)\\mapsto uv$。",
+          "title": "Kaup–Boussinesq 约化在复特征值区域的纤维分岔",
+          "value": "纤维类型和局部乘积判据刻画两个对易哈密顿量的公共能级在共轭特征值区域如何变化。局部复乘法模型给出区域内部临界点处的退化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section Four, subsection Four, Problem Twenty-Two, page Thirty-Three, the bifurcations question. See the analogous question about topology and degeneration in Problem Twelve on page Thirty.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev, and Matveev posed the bifurcations question and specified the Kaup–Boussinesq reduction by adapting their separation formulas for Korteweg–de Vries.",
+        "revision": "b7af52300b11e0bff9d87c72a78409f1e8495fcd",
+        "sha256": "53039743ad2e65bee5689febf2ddaa45e2c2a0e821d8d9174c0f9d3f6474dfcc"
+      },
+      "state": "preparing",
+      "target_digest": "cf66560f136b5b6ee34ad15d520a0846533294cd5418c52d48334a3559c5ebdf"
+    }
+  }
 }
