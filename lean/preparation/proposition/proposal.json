@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c\\in\\mathbb R[s]$ be an arbitrary monic polynomial of degree six with six distinct real roots. Take $m(s)=1$ and use real canonical phase coordinates $(w,z,p_w,p_z)$ on $T^*\\mathbb R^2$. Define $g_1s+g_2$ to be the remainder of $c(s)$ modulo $s^2+ws+z$. The momentum map is $\\Phi=(h,f)$, where",
+      "id": "potential-assumptions",
+      "lean_fragment": "  ∀ c : Polynomial ℝ,\n    c.Monic → c.natDegree = 6 →\n    (∃ roots : Fin 6 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Restrict $\\Phi$ to the open region $U=\\{w^2-4z<0\\}$. Its separation coordinates are a conjugate pair. For each $(E,J)\\in\\mathbb R^2$ define $P_{E,J}(s)=sE-J-c(s)$ and let $F_{E,J}=\\{x\\in U:\\Phi(x)=(E,J)\\}$, with the subspace topology.",
+      "id": "real-phase-and-complex-region",
+      "lean_fragment": "    let Phase := Fin 4 → ℝ\n    let Level := ℝ × ℝ\n    let region : Set Phase := {x | (x 0) ^ 2 - 4 * x 1 < 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c\\in\\mathbb R[s]$ be an arbitrary monic polynomial of degree six with six distinct real roots. Take $m(s)=1$ and use real canonical phase coordinates $(w,z,p_w,p_z)$ on $T^*\\mathbb R^2$. Define $g_1s+g_2$ to be the remainder of $c(s)$ modulo $s^2+ws+z$. The momentum map is $\\Phi=(h,f)$, where\n$$\nh=\\tfrac12(2p_wp_z+wp_z^2)+g_1,\\qquad\nf=\\tfrac12(-p_w^2-2wp_wp_z+(z-w^2)p_z^2)-g_2.\n$$",
+      "id": "momentum-and-remainder",
+      "lean_fragment": "    let momentum : Phase → Level := fun x =>\n      let w := x 0\n      let z := x 1\n      let pW := x 2\n      let pZ := x 3\n      let step : ℝ × ℝ → ℝ → ℝ × ℝ := fun g a =>\n        (g.2 - w * g.1, a - z * g.1)\n      let g5 := step (0, 1) (c.coeff 5)\n      let g4 := step g5 (c.coeff 4)\n      let g3 := step g4 (c.coeff 3)\n      let g2 := step g3 (c.coeff 2)\n      let g1 := step g2 (c.coeff 1)\n      let g := step g1 (c.coeff 0)\n      ((2 * pW * pZ + w * pZ ^ 2) / 2 + g.1,\n        (-(pW ^ 2) - 2 * w * pW * pZ + (z - w ^ 2) * pZ ^ 2) / 2 - g.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Restrict $\\Phi$ to the open region $U=\\{w^2-4z<0\\}$. Its separation coordinates are a conjugate pair. For each $(E,J)\\in\\mathbb R^2$ define $P_{E,J}(s)=sE-J-c(s)$ and let $F_{E,J}=\\{x\\in U:\\Phi(x)=(E,J)\\}$, with the subspace topology.",
+      "id": "separation-polynomial-and-fiber",
+      "lean_fragment": "    let separation : Level → Polynomial ℂ := fun v =>\n      Polynomial.C (v.1 : ℂ) * Polynomial.X - Polynomial.C (v.2 : ℂ) -\n        c.map (algebraMap ℝ ℂ)\n    let fiber : Level → Set Phase := fun v => {x | x ∈ region ∧ momentum x = v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the fiber classification, let $b$ and $d$ count the distinct simple and multiple zeros of $P_{E,J}$ in the open upper half-plane, respectively. Write $a_j=(j+1)i$ for integers $j\\ge 0$, and use the explicit comparison spaces\n$$\nY_{k,l}=\\left\\{(\\lambda,q)\\in\\mathbb C^2:\\operatorname{Im}\\lambda>0,\\quad\nq^2=\\prod_{j=0}^{k-1}(\\lambda-a_j)\\prod_{j=k}^{k+l-1}(\\lambda-a_j)^2\\right\\},\n\\qquad k,l\\ge 0,\\quad k+2l\\le 3.\n$$",
+      "id": "comparison-models",
+      "lean_fragment": "    let marker : ℕ → ℂ := fun j => ⟨0, (j : ℝ) + 1⟩\n    let model : ℕ → ℕ → Set (ℂ × ℂ) := fun b d =>\n      {q | 0 < q.1.im ∧ q.2 ^ 2 =\n        (Finset.range b).prod (fun j => q.1 - marker j) *\n          (Finset.range d).prod (fun j => (q.1 - marker (b + j)) ^ 2)}\n    let allowed : ℕ → ℕ → Prop := fun b d => b + 2 * d ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the fiber classification, let $b$ and $d$ count the distinct simple and multiple zeros of $P_{E,J}$ in the open upper half-plane, respectively. Write $a_j=(j+1)i$ for integers $j\\ge 0$, and use the explicit comparison spaces\n$$\nY_{k,l}=\\left\\{(\\lambda,q)\\in\\mathbb C^2:\\operatorname{Im}\\lambda>0,\\quad\nq^2=\\prod_{j=0}^{k-1}(\\lambda-a_j)\\prod_{j=k}^{k+l-1}(\\lambda-a_j)^2\\right\\},\n\\qquad k,l\\ge 0,\\quad k+2l\\le 3.\n$$\nDetermine whether $b+2d\\le 3$ and $F_{E,J}$ is homeomorphic to $Y_{k,l}$ precisely for $(k,l)=(b,d)$ among the indicated models.",
+      "id": "fiber-classification",
+      "lean_fragment": "    (∀ v : Level,\n      ∃ simple multiple : Finset ℂ,\n        (∀ a : ℂ, a ∈ simple ↔\n          0 < a.im ∧ (separation v).eval a = 0 ∧ (separation v).derivative.eval a ≠ 0) ∧\n        (∀ a : ℂ, a ∈ multiple ↔\n          0 < a.im ∧ (separation v).eval a = 0 ∧ (separation v).derivative.eval a = 0) ∧\n        allowed simple.card multiple.card ∧\n        (∀ b d : ℕ, allowed b d →\n          (Nonempty (↥(fiber v) ≃ₜ ↥(model b d)) ↔\n            b = simple.card ∧ d = multiple.card))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the restricted map is locally a topological product over $(E,J)$ exactly when every complex root of $P_{E,J}$ is simple, including the real roots. Local product means that over some open neighborhood $V$ of $(E,J)$ there is a homeomorphism from $U\\cap\\Phi^{-1}(V)$ to $V\\times F_{E,J}$ whose first coordinate is $\\Phi$. At every critical point in $U$, determine whether there are local homeomorphisms in phase space and in the space of levels under which the map takes the form $(u,v)\\mapsto uv$ over $\\mathbb C$, with both centers sent to zero.",
+      "id": "local-product-criterion",
+      "lean_fragment": "    let locallyTrivial : Level → Prop := fun v =>\n      ∃ neighborhood : Set Level, IsOpen neighborhood ∧ v ∈ neighborhood ∧\n        ∃ trivialization :\n          ↥{x : Phase | x ∈ region ∧ momentum x ∈ neighborhood} ≃ₜ\n            (↥neighborhood × ↥(fiber v)),\n          ∀ x, (trivialization x).1.val = momentum x.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the restricted map is locally a topological product over $(E,J)$ exactly when every complex root of $P_{E,J}$ is simple, including the real roots. Local product means that over some open neighborhood $V$ of $(E,J)$ there is a homeomorphism from $U\\cap\\Phi^{-1}(V)$ to $V\\times F_{E,J}$ whose first coordinate is $\\Phi$. At every critical point in $U$, determine whether there are local homeomorphisms in phase space and in the space of levels under which the map takes the form $(u,v)\\mapsto uv$ over $\\mathbb C$, with both centers sent to zero.",
+      "id": "all-complex-roots-test",
+      "lean_fragment": "    (∀ v : Level, locallyTrivial v ↔\n      ∀ a : ℂ, (separation v).eval a = 0 → (separation v).derivative.eval a ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the restricted map is locally a topological product over $(E,J)$ exactly when every complex root of $P_{E,J}$ is simple, including the real roots. Local product means that over some open neighborhood $V$ of $(E,J)$ there is a homeomorphism from $U\\cap\\Phi^{-1}(V)$ to $V\\times F_{E,J}$ whose first coordinate is $\\Phi$. At every critical point in $U$, determine whether there are local homeomorphisms in phase space and in the space of levels under which the map takes the form $(u,v)\\mapsto uv$ over $\\mathbb C$, with both centers sent to zero.",
+      "id": "interior-node-and-degeneration",
+      "lean_fragment": "    let hasNodeChart : Phase → Prop := fun x =>\n      ∃ (phaseOpen : Set Phase) (levelOpen : Set Level)\n        (chartOpen : Set (ℂ × ℂ)) (parameterOpen : Set ℂ)\n        (hx : x ∈ phaseOpen) (hv : momentum x ∈ levelOpen),\n        IsOpen phaseOpen ∧ phaseOpen ⊆ region ∧ IsOpen levelOpen ∧\n          IsOpen chartOpen ∧ IsOpen parameterOpen ∧\n          ∃ (phaseChart : ↥phaseOpen ≃ₜ ↥chartOpen)\n            (levelChart : ↥levelOpen ≃ₜ ↥parameterOpen),\n            (phaseChart ⟨x, hx⟩).val = (0, 0) ∧\n              (levelChart ⟨momentum x, hv⟩).val = 0 ∧\n              ∀ y : ↥phaseOpen, ∃ hy : momentum y.val ∈ levelOpen,\n                (phaseChart y).val.1 * (phaseChart y).val.2 =\n                  (levelChart ⟨momentum y.val, hy⟩).val\n    (∀ v : Level,\n      ∃ simple multiple : Finset ℂ,\n        (∀ a : ℂ, a ∈ simple ↔\n          0 < a.im ∧ (separation v).eval a = 0 ∧ (separation v).derivative.eval a ≠ 0) ∧\n        (∀ a : ℂ, a ∈ multiple ↔\n          0 < a.im ∧ (separation v).eval a = 0 ∧ (separation v).derivative.eval a = 0) ∧\n        allowed simple.card multiple.card ∧\n        (∀ b d : ℕ, allowed b d →\n          (Nonempty (↥(fiber v) ≃ₜ ↥(model b d)) ↔\n            b = simple.card ∧ d = multiple.card))) ∧\n    (∀ v : Level, locallyTrivial v ↔\n      ∀ a : ℂ, (separation v).eval a = 0 → (separation v).derivative.eval a ≠ 0) ∧\n    (∀ x : Phase, x ∈ region → ¬ Function.Surjective (fderiv ℝ momentum x) →\n      hasNodeChart x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7af52300b11e0bff9d87c72a78409f1e8495fcd",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for a complete fiber classification, a criterion for a topological product near any level, and local complex multiplication coordinates at each interior critical point.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev defined the reduction and posed the bifurcations question in Problem Twenty-Two of the first version of their preprint.",
+      "motivation": "The two commuting Hamiltonians define common level surfaces. Their topology can change as conjugate separation roots collide or approach the real axis.",
+      "statement": "For every such $c$ and every real level $(E,J)$, classify the fiber $F_{E,J}$ up to homeomorphism and determine where the restricted momentum map is locally a topological product over a neighborhood of the level. Describe how nearby regular fibers degenerate at each critical point in $U$.\n\nFor the fiber classification, let $b$ and $d$ count the distinct simple and multiple zeros of $P_{E,J}$ in the open upper half-plane, respectively. Write $a_j=(j+1)i$ for integers $j\\ge 0$, and use the explicit comparison spaces\n$$\nY_{k,l}=\\left\\{(\\lambda,q)\\in\\mathbb C^2:\\operatorname{Im}\\lambda>0,\\quad\nq^2=\\prod_{j=0}^{k-1}(\\lambda-a_j)\\prod_{j=k}^{k+l-1}(\\lambda-a_j)^2\\right\\},\n\\qquad k,l\\ge 0,\\quad k+2l\\le 3.\n$$\nDetermine whether $b+2d\\le 3$ and $F_{E,J}$ is homeomorphic to $Y_{k,l}$ precisely for $(k,l)=(b,d)$ among the indicated models.\n\nDetermine whether the restricted map is locally a topological product over $(E,J)$ exactly when every complex root of $P_{E,J}$ is simple, including the real roots. Local product means that over some open neighborhood $V$ of $(E,J)$ there is a homeomorphism from $U\\cap\\Phi^{-1}(V)$ to $V\\times F_{E,J}$ whose first coordinate is $\\Phi$. At every critical point in $U$, determine whether there are local homeomorphisms in phase space and in the space of levels under which the map takes the form $(u,v)\\mapsto uv$ over $\\mathbb C$, with both centers sent to zero.",
+      "title": "Fiber bifurcations in the complex region of the Kaup–Boussinesq reduction"
+    },
+    "zh": {
+      "contribution": "形式化目标要求对所有纤维作同胚分类，给出能级邻域中存在拓扑乘积的判据，并在每个内部临界点给出局部复乘法坐标。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫定义了此约化，并在其预印本第一版的第二十二题提出分岔问题。",
+      "motivation": "两个对易哈密顿量的公共能级形成纤维。共轭的分离多项式根发生碰撞或接近实轴时，纤维的拓扑可能改变。",
+      "statement": "对每个满足假设的 $c$ 和每个实能级 $(E,J)$，按同胚分类纤维 $F_{E,J}$，确定限制后的动量映射在哪些能级的邻域内具有拓扑乘积结构，并描述 $U$ 内每个临界点处附近正则纤维的退化。\n\n记 $b$ 和 $d$ 分别为 $P_{E,J}$ 在开上半平面内不同单根与不同重根的个数。对整数 $j\\ge 0$ 记 $a_j=(j+1)i$，采用下列显式模型比较纤维。\n$$\nY_{k,l}=\\left\\{(\\lambda,q)\\in\\mathbb C^2:\\operatorname{Im}\\lambda>0,\\quad\nq^2=\\prod_{j=0}^{k-1}(\\lambda-a_j)\\prod_{j=k}^{k+l-1}(\\lambda-a_j)^2\\right\\},\n\\qquad k,l\\ge 0,\\quad k+2l\\le 3.\n$$\n判定是否总有 $b+2d\\le 3$，且在上述模型中，$F_{E,J}$ 与 $Y_{k,l}$ 同胚的充要条件为 $(k,l)=(b,d)$。\n\n判定限制后的动量映射在 $(E,J)$ 附近成为拓扑乘积的充要条件，是否为 $P_{E,J}$ 在复数域中的所有根（包括实根）均为单根。拓扑乘积指存在 $(E,J)$ 的开邻域 $V$ 和从 $U\\cap\\Phi^{-1}(V)$ 到 $V\\times F_{E,J}$ 的同胚，其第一坐标为 $\\Phi$。对 $U$ 内每个临界点，判定是否存在将相点与临界值分别送到零点的局部同胚，使动量映射在坐标中成为复乘法 $(u,v)\\mapsto uv$。",
+      "title": "Kaup–Boussinesq 约化在复特征值区域的纤维分岔"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-022508-6A93-KaupBoussinesqComplexFiberBifurcations",
+  "review_scope": {
+    "boundary_cases": "The strict sign excludes the discriminant boundary from phase charts. Real roots are included in the full neighborhood test. Zero model indices are allowed, with the empty product equal to one.",
+    "correspondence": {
+      "conclusion": "The target conjoins the classified homeomorphism type for every level, the two-way local-product criterion, and the centered multiplication chart at every critical point in the selected phase region.",
+      "correspondence": "The explicit models implement the requested fiber topology. A projection-preserving product expresses fiber stability, and the centered chart expresses degeneration at an interior critical point.",
+      "definitions": "The characteristic quadratic comes from the canonical matrix. Its polynomial remainder gives the two potentials. The Hamiltonians, strict phase region, separation polynomial, and restricted fiber agree with the cited definitions.",
+      "hypotheses": "The polynomial is arbitrary with real coefficients, monic of degree six, and has six distinct real roots. The multiplier is one and the two levels range over the real plane.",
+      "reviewer": "site-review-jTIAvtFngztw9px1xteXY1Xj8X-v5Je19OoLsTdruj8",
+      "scope": "The assessed target addresses the independently worded bifurcation subquestion of Problem Twenty-Two within the strict complex phase region. The earlier singularities registration supplies the separate problem of identifying critical points and values.",
+      "source_statement": "Page thirty-three of the first preprint version explicitly asks what the bifurcations are in the complex case. Problem Twelve on page thirty spells out the analogous topology and degeneration question for the earlier system."
+    },
+    "dependencies": "The fixed paper supplies the canonical momentum map, characteristic quadratic and separated equations. The frozen Lean proposition imports Mathlib and states the topology and derivative obligations directly.",
+    "domains": "The phase is the real cotangent bundle in four canonical coordinates, the levels are the real plane, and the separation polynomial is evaluated over the complex numbers. The root counts use strictly positive imaginary part.",
+    "nonvacuity": "A product of six distinct real linear factors supplies an admissible polynomial. The negative-discriminant phase region contains points, and the zero level gives a separation polynomial with six simple real zeros.",
+    "preparer": "site-publication-b7af52300b11e0bff9d87c72a78409f1e8495fcd",
+    "reviewer": "site-review-jTIAvtFngztw9px1xteXY1Xj8X-v5Je19OoLsTdruj8",
+    "source_sha256": "53039743ad2e65bee5689febf2ddaa45e2c2a0e821d8d9174c0f9d3f6474dfcc",
+    "target_digest": "cf66560f136b5b6ee34ad15d520a0846533294cd5418c52d48334a3559c5ebdf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Four, subsection Four, Problem Twenty-Two, page Thirty-Three, the bifurcations question. See the analogous question about topology and degeneration in Problem Twelve on page Thirty.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev, and Matveev posed the bifurcations question and specified the Kaup–Boussinesq reduction by adapting their separation formulas for Korteweg–de Vries.",
+    "revision": "b7af52300b11e0bff9d87c72a78409f1e8495fcd",
+    "sha256": "53039743ad2e65bee5689febf2ddaa45e2c2a0e821d8d9174c0f9d3f6474dfcc"
+  },
+  "source_digest": "53039743ad2e65bee5689febf2ddaa45e2c2a0e821d8d9174c0f9d3f6474dfcc",
+  "sources": {
+    "README.md": {
+      "sha256": "53039743ad2e65bee5689febf2ddaa45e2c2a0e821d8d9174c0f9d3f6474dfcc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : Polynomial ℝ,\n    c.Monic → c.natDegree = 6 →\n    (∃ roots : Fin 6 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0) →\n    let Phase := Fin 4 → ℝ\n    let Level := ℝ × ℝ\n    let region : Set Phase := {x | (x 0) ^ 2 - 4 * x 1 < 0}\n    let momentum : Phase → Level := fun x =>\n      let w := x 0\n      let z := x 1\n      let pW := x 2\n      let pZ := x 3\n      let step : ℝ × ℝ → ℝ → ℝ × ℝ := fun g a =>\n        (g.2 - w * g.1, a - z * g.1)\n      let g5 := step (0, 1) (c.coeff 5)\n      let g4 := step g5 (c.coeff 4)\n      let g3 := step g4 (c.coeff 3)\n      let g2 := step g3 (c.coeff 2)\n      let g1 := step g2 (c.coeff 1)\n      let g := step g1 (c.coeff 0)\n      ((2 * pW * pZ + w * pZ ^ 2) / 2 + g.1,\n        (-(pW ^ 2) - 2 * w * pW * pZ + (z - w ^ 2) * pZ ^ 2) / 2 - g.2)\n    let separation : Level → Polynomial ℂ := fun v =>\n      Polynomial.C (v.1 : ℂ) * Polynomial.X - Polynomial.C (v.2 : ℂ) -\n        c.map (algebraMap ℝ ℂ)\n    let fiber : Level → Set Phase := fun v => {x | x ∈ region ∧ momentum x = v}\n    let marker : ℕ → ℂ := fun j => ⟨0, (j : ℝ) + 1⟩\n    let model : ℕ → ℕ → Set (ℂ × ℂ) := fun b d =>\n      {q | 0 < q.1.im ∧ q.2 ^ 2 =\n        (Finset.range b).prod (fun j => q.1 - marker j) *\n          (Finset.range d).prod (fun j => (q.1 - marker (b + j)) ^ 2)}\n    let allowed : ℕ → ℕ → Prop := fun b d => b + 2 * d ≤ 3\n    let locallyTrivial : Level → Prop := fun v =>\n      ∃ neighborhood : Set Level, IsOpen neighborhood ∧ v ∈ neighborhood ∧\n        ∃ trivialization :\n          ↥{x : Phase | x ∈ region ∧ momentum x ∈ neighborhood} ≃ₜ\n            (↥neighborhood × ↥(fiber v)),\n          ∀ x, (trivialization x).1.val = momentum x.val\n    let hasNodeChart : Phase → Prop := fun x =>\n      ∃ (phaseOpen : Set Phase) (levelOpen : Set Level)\n        (chartOpen : Set (ℂ × ℂ)) (parameterOpen : Set ℂ)\n        (hx : x ∈ phaseOpen) (hv : momentum x ∈ levelOpen),\n        IsOpen phaseOpen ∧ phaseOpen ⊆ region ∧ IsOpen levelOpen ∧\n          IsOpen chartOpen ∧ IsOpen parameterOpen ∧\n          ∃ (phaseChart : ↥phaseOpen ≃ₜ ↥chartOpen)\n            (levelChart : ↥levelOpen ≃ₜ ↥parameterOpen),\n            (phaseChart ⟨x, hx⟩).val = (0, 0) ∧\n              (levelChart ⟨momentum x, hv⟩).val = 0 ∧\n              ∀ y : ↥phaseOpen, ∃ hy : momentum y.val ∈ levelOpen,\n                (phaseChart y).val.1 * (phaseChart y).val.2 =\n                  (levelChart ⟨momentum y.val, hy⟩).val\n    (∀ v : Level,\n      ∃ simple multiple : Finset ℂ,\n        (∀ a : ℂ, a ∈ simple ↔\n          0 < a.im ∧ (separation v).eval a = 0 ∧ (separation v).derivative.eval a ≠ 0) ∧\n        (∀ a : ℂ, a ∈ multiple ↔\n          0 < a.im ∧ (separation v).eval a = 0 ∧ (separation v).derivative.eval a = 0) ∧\n        allowed simple.card multiple.card ∧\n        (∀ b d : ℕ, allowed b d →\n          (Nonempty (↥(fiber v) ≃ₜ ↥(model b d)) ↔\n            b = simple.card ∧ d = multiple.card))) ∧\n    (∀ v : Level, locallyTrivial v ↔\n      ∀ a : ℂ, (separation v).eval a = 0 → (separation v).derivative.eval a ≠ 0) ∧\n    (∀ x : Phase, x ∈ region → ¬ Function.Surjective (fderiv ℝ momentum x) →\n      hasNodeChart x)\n",
+    "state": "preparing",
+    "target_digest": "cf66560f136b5b6ee34ad15d520a0846533294cd5418c52d48334a3559c5ebdf"
+  },
+  "target_id": "proposition"
+}
