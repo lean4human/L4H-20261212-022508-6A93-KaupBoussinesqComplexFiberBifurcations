@@ -24,6 +24,30 @@
           "value": "纤维类型和局部乘积判据刻画两个对易哈密顿量的公共能级在共轭特征值区域如何变化。局部复乘法模型给出区域内部临界点处的退化。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict sign excludes the discriminant boundary from phase charts. Real roots are included in the full neighborhood test. Zero model indices are allowed, with the empty product equal to one.",
+        "correspondence": {
+          "conclusion": "The target conjoins the classified homeomorphism type for every level, the two-way local-product criterion, and the centered multiplication chart at every critical point in the selected phase region.",
+          "correspondence": "The explicit models implement the requested fiber topology. A projection-preserving product expresses fiber stability, and the centered chart expresses degeneration at an interior critical point.",
+          "definitions": "The characteristic quadratic comes from the canonical matrix. Its polynomial remainder gives the two potentials. The Hamiltonians, strict phase region, separation polynomial, and restricted fiber agree with the cited definitions.",
+          "hypotheses": "The polynomial is arbitrary with real coefficients, monic of degree six, and has six distinct real roots. The multiplier is one and the two levels range over the real plane.",
+          "reviewer": "site-review-jTIAvtFngztw9px1xteXY1Xj8X-v5Je19OoLsTdruj8",
+          "scope": "The assessed target addresses the independently worded bifurcation subquestion of Problem Twenty-Two within the strict complex phase region. The earlier singularities registration supplies the separate problem of identifying critical points and values.",
+          "source_statement": "Page thirty-three of the first preprint version explicitly asks what the bifurcations are in the complex case. Problem Twelve on page thirty spells out the analogous topology and degeneration question for the earlier system."
+        },
+        "dependencies": "The fixed paper supplies the canonical momentum map, characteristic quadratic and separated equations. The frozen Lean proposition imports Mathlib and states the topology and derivative obligations directly.",
+        "domains": "The phase is the real cotangent bundle in four canonical coordinates, the levels are the real plane, and the separation polynomial is evaluated over the complex numbers. The root counts use strictly positive imaginary part.",
+        "evidence": {
+          "audit_sha256": "1a220b7a3a48257195ac1cfc83bfd16cfe47efd935b2b1bd6906cb9b071e7802",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9203bd5ba9d4b05da4bf4ece6d12b8e55d664bc7fc91fca9d95c3b831e18922"
+        },
+        "nonvacuity": "A product of six distinct real linear factors supplies an admissible polynomial. The negative-discriminant phase region contains points, and the zero level gives a separation polynomial with six simple real zeros.",
+        "preparer": "site-publication-b7af52300b11e0bff9d87c72a78409f1e8495fcd",
+        "reviewer": "site-review-jTIAvtFngztw9px1xteXY1Xj8X-v5Je19OoLsTdruj8",
+        "source_sha256": "53039743ad2e65bee5689febf2ddaa45e2c2a0e821d8d9174c0f9d3f6474dfcc",
+        "target_digest": "cf66560f136b5b6ee34ad15d520a0846533294cd5418c52d48334a3559c5ebdf"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "b7af52300b11e0bff9d87c72a78409f1e8495fcd",
         "sha256": "53039743ad2e65bee5689febf2ddaa45e2c2a0e821d8d9174c0f9d3f6474dfcc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf66560f136b5b6ee34ad15d520a0846533294cd5418c52d48334a3559c5ebdf"
     }
   }
