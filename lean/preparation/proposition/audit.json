@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Injectivity excludes repeated roots of the input potential while the roots of the separation polynomial may collide.",
+      "clause": "potential-assumptions",
+      "conclusion": "All three conclusions are under the same polynomial quantifier and the same three antecedents.",
+      "definitions": "Monicity normalizes the leading coefficient, and the finite indexing type has exactly six elements.",
+      "dependencies": "Section Four, subsection One fixes the monic convention, and subsection Four sets the degree, real zeros and unit multiplier.",
+      "hypotheses": "The degree is six and the six images of the injective root function are real zeros of the same polynomial.",
+      "nonvacuity": "The product of six distinct real linear factors gives an allowed input polynomial.",
+      "quantifiers": "The statement quantifies over every real polynomial that satisfies all three displayed restrictions.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev specify these assumptions for the Kaup–Boussinesq system on page thirty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The discriminant-zero locus lies outside the open region. Within it either ordering of the two conjugate roots gives the same real phase region.",
+      "clause": "real-phase-and-complex-region",
+      "conclusion": "The region affects the fibers, the total space used in local triviality, and the points at which the local model is requested.",
+      "definitions": "The component order is the two base coordinates followed by their two canonical momenta, and the region is defined by the strict discriminant condition.",
+      "dependencies": "The canonical cotangent coordinates and the characteristic roots are on page twenty-seven. The complex region is stated on page thirty.",
+      "hypotheses": "The complex case restricts real canonical phase points by the sign of the quadratic discriminant.",
+      "nonvacuity": "Zero first base coordinate and positive second base coordinate satisfy the region condition for arbitrary momenta.",
+      "quantifiers": "Every phase point has four real components, and the levels range over all ordered pairs of reals.",
+      "scope_and_credit": "The coordinate domain and its complex case are taken from the original authors and carried over to their Problem Twenty-Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The remainder step uses polynomial arithmetic and is defined even on the discriminant-zero locus. The statements take its restriction to the open complex region.",
+      "clause": "momentum-and-remainder",
+      "conclusion": "The first component adds the coefficient of the linear term. The second component subtracts the constant term and carries the specified kinetic signs.",
+      "definitions": "Starting from the leading coefficient one, each Horner step multiplies by the variable, adds the next coefficient and reduces by the monic characteristic quadratic.",
+      "dependencies": "The matrix identity and two Hamiltonians are on pages twenty-seven and twenty-eight. The characteristic quadratic follows from the displayed matrix.",
+      "hypotheses": "The unit multiplier in the six-degree case makes the matrix potential the evaluation of the polynomial itself.",
+      "nonvacuity": "The finite recurrence specifies one pair of real values at every real phase point, including those with both momenta zero.",
+      "quantifiers": "At every real phase point the same polynomial determines a pair of potential coefficients via its remainder.",
+      "scope_and_credit": "The original authors supply the momentum formulas. The Horner recurrence encodes the same remainder in the ordered basis of variable and constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The affine terms preserve degree six and the leading coefficient has negative sign at every level. Real zeros remain in the domain of the simplicity test.",
+      "clause": "separation-polynomial-and-fiber",
+      "conclusion": "The same separation polynomial supplies the root counts and the simplicity test. The same subspace fiber appears in classification and local triviality.",
+      "definitions": "The separation polynomial is the first level times the variable minus the second level and minus the potential mapped from reals to complexes.",
+      "dependencies": "The squared separated momenta and separation polynomial appear on pages twenty-nine and thirty. Subsection Four reuses the formulas with degree six.",
+      "hypotheses": "Fibers consist of points in the strict region whose momentum values equal the given ordered pair.",
+      "nonvacuity": "At the zero level the separation polynomial is the negative of the potential, so all of its roots are simple and real.",
+      "quantifiers": "There is a polynomial and a full restricted fiber for every real pair of level values.",
+      "scope_and_credit": "This follows the original authors’ sign convention for the two integrals in the Kaup–Boussinesq case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty range contributes one, including when both indices are zero. The two marker ranges have no common index.",
+      "clause": "comparison-models",
+      "conclusion": "The finite products define the comparison spaces with the induced topology, with their factor exponents and shift preserved.",
+      "definitions": "The markers are on the positive imaginary axis. Each index in the first range contributes one factor, and the shifted second range contributes a squared factor.",
+      "dependencies": "The comparison surfaces specify a form of answer to the fiber topology question in Problem Twenty-Two and follow the separated squared-momentum relation.",
+      "hypotheses": "The first complex coordinate stays in the open upper half-plane, and the second complex coordinate satisfies the displayed square equation.",
+      "nonvacuity": "Each admissible pair yields points because the defining equation for the second coordinate has complex square roots at any upper-half-plane coordinate.",
+      "quantifiers": "The two model indices are nonnegative integers with weighted sum at most three.",
+      "scope_and_credit": "The authors posed the question. The comparison spaces are provided in the frozen formulation of the proposed classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zeros on the real axis and in the lower half-plane are excluded from the count. A multiple upper root is counted once in its set.",
+      "clause": "fiber-classification",
+      "conclusion": "The weighted bound and the equivalence between homeomorphism and agreement of both cardinalities are required together.",
+      "definitions": "A derivative test at a zero distinguishes a simple root from a multiple root. Both finite sets count distinct elements with strictly positive imaginary part.",
+      "dependencies": "The model family encodes the requested topology of common levels in the complex case. The finite sets represent the exact root conditions.",
+      "hypotheses": "These root sets use the same real degree-six potential and the same restricted fiber introduced above.",
+      "nonvacuity": "At the zero level both upper-root sets are empty. The matching model with both indices zero is included in the quantified family.",
+      "quantifiers": "For every real level there are two finite sets, tested by membership equivalences for every complex number, and then every allowed model is tested.",
+      "scope_and_credit": "Problem Twenty-Two asks for bifurcations. Exhaustiveness and uniqueness among these model spaces are features of the frozen proposed classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The simplicity quantifier includes real zeros even though the phase region lies strictly on the conjugate-eigenvalue side of the boundary.",
+      "clause": "local-product-criterion",
+      "conclusion": "The frozen proposition makes this full-neighborhood property equivalent to simple roots at every complex zero, as stated in the manuscript and encoded in lines sixty-four and sixty-five.",
+      "definitions": "A topological product is a homeomorphism onto the open level neighborhood times the fixed central fiber, respecting the first projection.",
+      "dependencies": "The original question asks about nearby fibers. The frozen formulation makes neighborhood behavior precise using a product over the full open neighborhood.",
+      "hypotheses": "The full preimage is restricted to the open phase region and carries the induced topology from the real phase space.",
+      "nonvacuity": "The zero level gives an allowed instance where every root passes the simplicity test. The equivalence determines the product condition there.",
+      "quantifiers": "At a specified level the condition asks for some open neighborhood containing it, with projection compatibility at every point of its restricted preimage.",
+      "scope_and_credit": "The criterion using every root is a proposed description of the bifurcation locus for the original question on page thirty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complex quantifier includes the real axis, so a real multiple root fails the criterion even when there are no upper-half-plane multiple roots.",
+      "clause": "all-complex-roots-test",
+      "conclusion": "The biconditional includes both directions, from all roots simple to local triviality and from local triviality to all roots simple.",
+      "definitions": "Being simple is encoded by a nonzero value of the derivative at a zero of the polynomial.",
+      "dependencies": "The separated relation and the original topology question are on pages twenty-nine, thirty and thirty-three. The selected criterion is stated in the frozen manuscript.",
+      "hypotheses": "The test is applied to the degree-six separation polynomial at the level under consideration.",
+      "nonvacuity": "At the zero level the separation polynomial has the six distinct real roots required of the potential, and those zeros are simple.",
+      "quantifiers": "Each real level is tested against a universal quantifier over all complex roots of its separation polynomial.",
+      "scope_and_credit": "The original authors pose the bifurcation question. The audited if-and-only-if expresses the proposed global criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chart obligation is imposed at each interior critical point. Degeneration at a real multiple root can appear through the separate neighborhood criterion.",
+      "clause": "interior-node-and-degeneration",
+      "conclusion": "The phase point and its level map to zero and the chart equation holds on the entire phase neighborhood. This gives the local central node and nearby nonzero multiplication fibers.",
+      "definitions": "Nonsurjectivity of the real derivative expresses criticality. The centered charts identify the restricted map with multiplication of two complex coordinates.",
+      "dependencies": "The local degeneration question on page thirty is the analogue of the bifurcation question on page thirty-three. Smoothness of the displayed polynomial map makes the real derivative the appropriate rank test.",
+      "hypotheses": "The phase neighborhood is open and contained in the strict region. Both chart images and the level neighborhood are open in the indicated ambient spaces.",
+      "nonvacuity": "The center membership witnesses give genuine neighborhoods, and the chart equation explicitly fixes the image of every phase point in those neighborhoods.",
+      "quantifiers": "Every phase point satisfying the open-region condition and rank loss is required to admit the two local charts.",
+      "scope_and_credit": "The authors ask how nearby regular fibers degenerate. The centered multiplication model gives the proposed local answer in the frozen formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9203bd5ba9d4b05da4bf4ece6d12b8e55d664bc7fc91fca9d95c3b831e18922",
+  "repository": "lean4human/L4H-20261212-022508-6A93-KaupBoussinesqComplexFiberBifurcations",
+  "reviewer_operation": "site-review-jTIAvtFngztw9px1xteXY1Xj8X-v5Je19OoLsTdruj8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first version names the Kaup–Boussinesq assumptions and explicitly asks for bifurcations in the complex case. The earlier complex-case discussion identifies topology and nearby fiber degeneration as the mathematical questions. The frozen proposition instantiates these requests with complete comparison models, an equivalence for stability on neighborhoods of all levels, and centered local charts. The clause anchors account for the full mathematical content of the frozen manuscript and its Lean counterpart. The same-revision bilingual presentation was checked against those texts.",
+  "source_digest": "53039743ad2e65bee5689febf2ddaa45e2c2a0e821d8d9174c0f9d3f6474dfcc",
+  "target_id": "proposition"
+}
